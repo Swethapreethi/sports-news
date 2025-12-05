@@ -1,0 +1,64 @@
+body {
+  background-color: #f8f9fa;
+}
+
+/* .carousel-item img {
+  border-radius: 8px;
+} */
+
+/* ==== Card Hover Effects ==== */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+  transition: transform 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+/* Title Hover Color */
+.card:hover .card-title {
+  color: #ff6600;
+}
+
+/* Badge Styling */
+.badge {
+  font-size: 0.75rem;
+  border-radius: 5px;
+}
+
+.card:hover .badge {
+  background-color: #ff6600 !important;
+  color: #fff !important;
+}
+
+/* Recommended section cards */
+#recommendedContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.recommended-card {
+  transition: transform 0.3s ease;
+}
+
+.recommended-card:hover {
+  transform: scale(1.05);
+}
+
+.article_img{
+  width: 500px;
+  height: 400px;
+}

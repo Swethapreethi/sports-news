@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tamil Nadu Sports Stadiums - SportsVibes</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      padding-top: 70px;
+    }
+    #map {
+      height: 600px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand text-warning fw-bold" href="#">
+        <i class="fa-solid fa-trophy me-2"></i> SportsVibes
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="./index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="./news.html"><i class="fa-solid fa-newspaper"></i> News</a></li>
+          <li class="nav-item"><a class="nav-link" href="./sports.html"><i class="fa-solid fa-basketball me-1"></i>Sports</a></li>
+          <li class="nav-item"><a class="nav-link" href="./club.html"> <i class="fa-solid fa-people-group me-1"></i> Club </a></li>
+          <li class="nav-item"><a class="nav-link " href="./sports-stadium.html"><i class="fa-solid fa-map-location-dot me-1"></i> Stadium Map</a></li>
+          <li class="nav-item"><a class="nav-link " href="./about.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
+          <li class="nav-item"><a class="nav-link" href="./login.html"><i class="fa-solid fa-user"></i> Login</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Map Section -->
+  <main class="container my-4">
+    <h2 class="text-center fw-bold mb-3">🏟️ Famous Sports Stadiums in Tamil Nadu</h2>
+    <p class="text-center text-muted mb-4">Explore the most popular stadiums and sports grounds across Tamil Nadu.</p>
+    <div id="map"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light text-center py-3 mt-4">
+    © 2025 SportsVibes - Tamil Nadu Sports Grounds
+  </footer>
+
+  <!-- JS Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    // Initialize map centered on Tamil Nadu
+    const map = L.map('map').setView([11.1271, 78.6569], 7);
+
+    // OpenStreetMap layer
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Tamil Nadu Stadiums
+    const stadiums = [
+      {
+        name: "M. A. Chidambaram Stadium",
+        city: "Chennai",
+        coords: [13.0626, 80.2793],
+        info: "Also known as Chepauk Stadium — Home ground of Chennai Super Kings (CSK)."
+      },
+      {
+        name: "Jawaharlal Nehru Stadium",
+        city: "Chennai",
+        coords: [13.0734, 80.2700],
+        info: "Multipurpose stadium hosting football, athletics, and national events."
+      },
+      {
+        name: "Nehru Stadium",
+        city: "Coimbatore",
+        coords: [10.9986, 76.9661],
+        info: "A major football and athletics stadium located in Coimbatore."
+      },
+      {
+        name: "VOC Park Ground",
+        city: "Coimbatore",
+        coords: [11.0084, 76.9629],
+        info: "Used for cricket, athletics, and public sports events."
+      },
+      {
+        name: "Race Course Ground",
+        city: "Madurai",
+        coords: [9.9205, 78.1217],
+        info: "A popular open sports ground used for athletics and local tournaments."
+      },
+      {
+        name: "NPR College Ground",
+        city: "Dindigul",
+        coords: [10.3589, 77.9659],
+        info: "Hosts Tamil Nadu Premier League (TNPL) cricket matches."
+      },
+      {
+        name: "IIT Madras Ground",
+        city: "Chennai",
+        coords: [12.9912, 80.2337],
+        info: "Cricket and football ground within IIT Madras campus."
+      },
+      {
+        name: "Chettinad Sports Village",
+        city: "Karaikudi",
+        coords: [10.0732, 78.7825],
+        info: "Sports complex supporting cricket, football, and athletics."
+      }
+    ];
+
+    // Add markers for each stadium
+    stadiums.forEach(stadium => {
+      L.marker(stadium.coords)
+        .addTo(map)
+        .bindPopup(`<b>${stadium.name}</b><br>${stadium.city}<br><small>${stadium.info}</small>`);
+    });
+  </script>
+
+</body>
+</html>

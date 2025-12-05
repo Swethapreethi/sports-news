@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SportsVibes - Sports List</title>
+  <!-- Logo -->
+  <link rel="shortcut icon" href="./image/logo.jpeg" type="image/x-icon">
+  
+  <!-- bootstrap  -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Fontawesome -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* --- Sports List Page Styles --- */
+    .sports-header {
+      background-color: #ffc107;
+      color: #000;
+      padding: 2rem 1rem;
+      text-align: center;
+      margin-top: 70px;
+    }
+
+    .sports-card {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #fff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sports-card:hover {
+      transform: translateY(-5px);
+      color: rgb(133, 72, 16);
+    }
+
+    .sports-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .sports-card-body {
+      padding: 15px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sports-card-body h5 {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .sports-card-body p {
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand text-warning" href="index.html">SportsVibes</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="./index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="./news.html"><i class="fa-solid fa-newspaper"></i> News</a></li>
+          <li class="nav-item"><a class="nav-link" href="./sports.html"><i class="fa-solid fa-basketball me-1"></i>Sports</a></li>
+          <li class="nav-item"><a class="nav-link" href="./club.html"> <i class="fa-solid fa-people-group me-1"></i> Club </a></li>
+          <li class="nav-item"><a class="nav-link " href="./sports-stadium.html"><i class="fa-solid fa-map-location-dot me-1"></i> Stadium Map</a></li>
+          <li class="nav-item"><a class="nav-link " href="./about.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
+          <li class="nav-item"><a class="nav-link" href="./login.html"><i class="fa-solid fa-user"></i> Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="sports-header">
+    <h1 class="fw-bold">Explore All Sports</h1>
+    <p>Discover the world’s most exciting and diverse sports activities.</p>
+  </header>
+
+  <!-- Sports Grid -->
+  <main class="container my-5">
+    <div class="row g-4" id="sportsGrid"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light text-center py-3">
+    © 2025 SportsVibes - Sportd Lists
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const sportsList = [
+      // --- Original 15 ---
+      { name: "Cricket", description: "A bat-and-ball game played between two teams of eleven players.", image: "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202404/ms-dhoni-and-matheesha-pathirana-143206526-16x9_0.jpg?VersionId=f5ewmQs.fp.1.a6Yom12db1GxmvXlhXa&size=690:388" },
+      { name: "Football", description: "The world’s most popular sport, played by two teams of eleven with a round ball.", image: "https://ss-i.thgim.com/public/football/football-photos/article37757286.ece/alternates/LANDSCAPE_1200/Sandhiya" },
+      { name: "Basketball", description: "A fast-paced sport where players aim to shoot a ball through the opponent’s hoop.", image: "https://staticg.sportskeeda.com/wp-content/uploads/2015/10/klgirl-1444131986-800.jpg" },
+      { name: "Tennis", description: "A racquet sport played individually or in pairs on various court surfaces.", image: "https://www.tnsports.org.in/webapp/img/khelo_image/tennis/4.jpg" },
+      { name: "Athletics", description: "Track and field events including running, jumping, and throwing competitions.", image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b" },
+      { name: "Hockey", description: "A team sport played on ice or field where players use sticks to hit a puck or ball.", image: "https://staticg.sportskeeda.com/editor/2023/11/02007-17002229205000-1920.jpg" },
+      { name: "kabaddi", description: "A team sport where players tag opponents and return to their side without being caught.", image: "https://cdn.firstcry.com/education/2022/05/04112743/1372101515.jpg" },
+      { name: "Kho-Kho", description: "A chasing game where players try to tag opponents while running and dodging within a court.", image: "http://khokhoskills.com/wp-content/uploads/2017/01/Kho-Kho-Skills.jpg" },
+      { name: "Chess", description: "A strategic board game played between two players with 16 pieces each.", image: "https://images.pexels.com/photos/65169/pexels-photo-65169.jpeg?cs=srgb&dl=game-fun-competition-65169.jpg&fm=jpg" },
+      { name: "Jallikattu", description: "A traditional Tamil sport where participants try to tame a running bull.",image:"https://wallpapercave.com/wp/wp4683240.jpg"},
+      { name: "Volleyball", description: "Teams hit a ball over a net trying to land it in the opponent's court.", image: "https://www.onmanorama.com/content/dam/mm/en/sports/other-sports/images/2018/2/26/volleyball-kerala.jpg.image.784.410.jpg" },
+      { name: "Badminton", description: "A fast racquet game where players hit a shuttlecock over a net.", image: "https://tiimg.tistatic.com/fp/1/007/449/highly-durable-and-fine-finish-badminton-rackets-115.jpg" },
+      { name: "Rugby", description: "A contact sport where players carry and pass an oval-shaped ball to score.", image: "https://resources.worldrugby-rims.pulselive.com/photo-resources/2024/09/27/acb2b424-d26b-4f2e-97dc-1045c7b00831/Women-s-Rugby-World-Cup-2025-ball.jpg?width=1680" },
+      { name: "Table Tennis", description: "A fast-paced indoor sport played with small paddles and a lightweight ball.", image: "https://www.theindianwire.com/wp-content/uploads/2018/08/table-tennis.jpeg" },
+      { name: "Golf", description: "A precision club-and-ball sport where players aim to hit balls into holes.", image: "https://www.canowindraphoenix.com.au/wp-content/uploads/2019/11/golf-scaled.jpg" },
+      { name: "Boxing", description: "Two opponents fight using punches under strict rules within a ring.", image: "https://www.mensjournal.com/wp-content/uploads/mf/cross_punch_boxing_main_0.jpg" },
+      { name: "Swimming", description: "A water-based sport involving races in different strokes and distances.", image: "https://wallpaperaccess.com/full/2892480.jpg" },
+      { name: "Cycling", description: "Racing on bicycles in various terrains like roads or mountains.", image: "https://wallpapercave.com/wp/wp3054591.jpg" },
+      { name: "Wrestling", description: "A combat sport involving grappling techniques and physical control.", image: "https://nittanycentral.com/wp-content/uploads/2023/04/cgv23021013399_psu_rut.jpeg" },
+      
+      // --- 25 More Sports ---
+      { name: "Weightlifting", description: "Athletes lift heavy weights in specific styles like snatch and clean & jerk.", image: "https://tse3.mm.bing.net/th/id/OIP.XsmrIqn5BJsOMoNZd_FFrwHaEK?pid=Api&P=0&h=180" },
+      { name: "Archery", description: "Using a bow to shoot arrows at a target from a set distance.", image: "https://archerygb.org/images/tinymce/100822154705-improve-your-archery-180722133218.jpeg" },
+      { name: "Karate", description: "A martial art emphasizing striking techniques using fists, elbows, and kicks.", image: "https://img.freepik.com/premium-photo/four-karate-fighters-poses-white-kimono-group-training-karatekas-workout-martial-arts_266732-21075.jpg?w=2000" },
+      { name: "Silambam", description: "Martial art form using bamboo sticks.", image: "https://www.csp.indica.in/wp-content/uploads/2020/07/silambam-pic-1-1.jpg" },
+      { name: "Skateboarding", description: "A sport involving performing tricks and stunts using a skateboard.", image: "https://tse3.mm.bing.net/th/id/OIP.lFQEedUibvyTQI2EdsuVXQHaE8?pid=Api&P=0&h=180" },
+      { name: "Snowboarding", description: "Descending a snow-covered slope on a board attached to the feet.", image: "https://www.thoughtco.com/thmb/0bWF2ilf8C2zLY1HGIRj8ZoSP_o=/5124x3409/filters:fill(auto,1)/female-snowboarder-jumping-through-air-88888350-599727b9845b340011d830a5.jpg" },
+      { name: "Gymnastics", description: "A sport involving balance, strength, and flexibility exercises.", image: "https://images.unsplash.com/photo-1571008887538-b36bb32f4571" },
+      { name: "Hand ball", description: "Handball is a fast-paced team sport played between two teams of seven players.", image: "https://tse1.mm.bing.net/th/id/OIP.SveJ9ekrhM5u9oDQjECL1AHaEo?pid=Api&P=0&h=180" },
+      { name: "Skating", description: "Gliding on surfaces with blades or wheels for sport or recreation.", image: "https://svastikatrust.com/wp-content/uploads/2021/06/155974691_809556906314900_3157801638328406344_n.jpg" },
+      { name: "Baseball", description: "A bat-and-ball game with two teams alternating between batting and fielding.", image: "https://www.psu.com/wp/wp-content/uploads/2020/10/MLBTheShow.jpg" },
+      { name: "Short put", description: "An event where athletes throw a heavy metal ball as far as possible from a fixed circle. ", image: "https://st2.depositphotos.com/1518767/11358/i/450/depositphotos_113586738-stock-photo-sportsman-practicing-shot-put.jpg" },
+      { name: "High Jump", description: "An event where athletes leap over a raised bar without knocking it down.", image: "https://media.aws.iaaf.org/media/Original/3a309f61-620d-48b5-909b-92cde395343c.png?v=90578846" },
+      { name: "Long Jump", description: "An event where athletes jump forward for maximum distance into a sandpit.", image: "https://tse3.mm.bing.net/th/id/OIP.FDLt4vl6bLYWPRA6JOTbgAHaEX?pid=Api&P=0&h=180" },
+      { name: "Carrom", description: "A tabletop game where players use a striker to flick discs into corner pockets for points.", image: "https://tse3.mm.bing.net/th/id/OIP.BFUvknqOD0dIGE2xajdGBQHaE8?pid=Api&P=0&h=180" },
+      { name: "hurdles", description: "A track event where athletes sprint and jump over a series of barriers in their lane.", image: "https://tse1.mm.bing.net/th/id/OIP.JBtSOjluSp7Mtvo4I0YzgAHaD4?pid=Api&P=0&h=180" },
+      { name: "Javelin Throw", description: "An event where athletes throw a long spear-like implement for maximum distance.", image: "http://arabic.news.cn/2019-10/02/138442783_15700013888191n.jpg" },
+      { name: "Lagori", description: "A ball game involving knocking down and rebuilding stones.", image: "https://alchetron.com/cdn/lagori-79a61fc4-86aa-4c3e-902d-e6784a3f7c7-resize-750.jpeg" },
+    ];
+
+    const grid = document.getElementById("sportsGrid");
+
+    grid.innerHTML = sportsList.map(sport => `
+      <div class="col-md-4 col-lg-3 d-flex justify-content-center">
+        <div class="sports-card">
+          <img src="${sport.image}" alt="${sport.name}">
+          <div class="sports-card-body">
+            <h5>${sport.name}</h5>
+            <p>${sport.description}</p>
+            <a href="news.html" class="btn btn-warning btn-sm">View News</a>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>
